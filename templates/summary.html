@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Budget Summary</h2>
+
+<section class="card">
+  <h3>Income</h3>
+  {% if incomes %}
+    <ul>
+      {% for i in incomes %}
+        <li>{{ i.description }} — {{ i.amount|money }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No incomes yet.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h3>Expenses</h3>
+  {% if expenses %}
+    <ul>
+      {% for e in expenses %}
+        <li>{{ e.description }} — {{ e.amount|money }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No expenses yet.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <p><strong>Total Income:</strong> {{ total_income|money }}</p>
+  <p><strong>Total Expenses:</strong> {{ total_expense|money }}</p>
+  <p><strong>Net:</strong> {{ net|money }}</p>
+  <p><strong>Status:</strong> {{ status }}</p>
+</section>
+{% endblock %}

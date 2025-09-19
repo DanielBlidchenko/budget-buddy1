@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Welcome</h2>
+
+<section class="card">
+  <h3>Add Income</h3>
+  <form method="POST" action="{{ url_for('index') }}">
+    <input type="hidden" name="kind" value="income">
+    <label>Description</label>
+    <input type="text" name="description" required>
+    <label>Amount</label>
+    <input type="number" name="amount" step="0.01" required>
+    <button type="submit">Add Income</button>
+  </form>
+</section>
+
+<section class="card">
+  <h3>Add Expense</h3>
+  <form method="POST" action="{{ url_for('index') }}">
+    <input type="hidden" name="kind" value="expense">
+    <label>Description</label>
+    <input type="text" name="description" required>
+    <label>Amount</label>
+    <input type="number" name="amount" step="0.01" required>
+    <button type="submit">Add Expense</button>
+  </form>
+</section>
+
+<form method="POST" action="{{ url_for('reset') }}">
+  <button class="danger" type="submit">Clear Budget</button>
+</form>
+{% endblock %}
